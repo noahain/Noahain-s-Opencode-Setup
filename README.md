@@ -15,8 +15,6 @@ A clone contains the setup files at the repository root:
 ├── commands/               # custom commands
 ├── prompts/                # system prompts for each subagent
 ├── skills/                 # 120 reusable skill packages
-├── tools/                  # quorum_* custom tools used by the clerk agent
-├── lib/                    # shared helpers for the quorum tools
 ├── package.json
 └── bun.lock
 ```
@@ -50,7 +48,6 @@ Then export the API keys listed in `.env.example` (or set them as system environ
 
 | Agent | Model | Access | Purpose |
 |---|---|---|---|
-| `clerk` | `opencode/deepseek-v4.1-flash-free` | quorum tools only | Swarm audit/verify orchestration |
 | `fast-coder` | `opencode/deepseek-v4.1-flash-free` | edit | Simple/boilerplate coding |
 | `vibe-tester` | `opencode/deepseek-v4.1-flash-free` | bash | Spec validation & gap analysis |
 | `explore` | `opencode/deepseek-v4.1-flash-free` | bash (read-only) | Code/file search |
@@ -91,7 +88,6 @@ Then export the API keys listed in `.env.example` (or set them as system environ
 - The repository is public. Never commit real API keys, `.env`, or `service.json`.
 - Provider definitions are intentionally omitted from the public config; OpenCode uses your configured providers.
 - `AGENTS.md` holds the behavioral guidelines: delegation rules, autonomous bug fixing, verification requirements, RPD mode, and opt-in development modes.
-- `tools/quorum_*.ts` and `lib/` support the `clerk` agent. Disable the `quorum_*` tools with `tools` in `opencode.json` if you do not use it.
 
 ## License
 

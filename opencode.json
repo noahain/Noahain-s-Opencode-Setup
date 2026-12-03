@@ -12,32 +12,7 @@
   "compaction": {
     "model": "opencode/deepseek-v4.1-flash-free"
   },
-  "tools": {
-    "quorum_*": false
-  },
   "agent": {
-    "clerk": {
-      "description": "Quorum Clerk. Orchestrates a swarm audit/verify run: splits a task, fans it out to free Witness models, has a decorrelated Juror tier vote, and returns ONE verified report. Use for full-app audits, spec-conformance checks, and test-writing sweeps.",
-      "mode": "subagent",
-      "model": "opencode/deepseek-v4.1-flash-free",
-      "prompt": "{file:./prompts/clerk.md}",
-      "permission": {
-        "write": "deny",
-        "edit": "deny",
-        "bash": "deny",
-        "read": "deny",
-        "quorum_open_case": "allow",
-        "quorum_file_plan": "allow",
-        "quorum_gather_context": "allow",
-        "quorum_expand_briefs": "allow",
-        "quorum_summon_witnesses": "allow",
-        "quorum_check_status": "allow",
-        "quorum_collect_findings": "allow",
-        "quorum_convene_jury": "allow",
-        "quorum_tally_votes": "allow",
-        "quorum_compile_report": "allow"
-      }
-    },
     "fast-coder": {
       "description": "Fast coder for simple, repetitive, and boilerplate coding tasks. Optimized for speed, low token usage, and minimal output.",
       "mode": "subagent",
