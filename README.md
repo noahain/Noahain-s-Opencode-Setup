@@ -7,7 +7,7 @@ AI coding agent configuration for [OpenCode](https://opencode.ai). Includes suba
 A clone contains the setup files at the repository root:
 
 ```
-├── opencode.json           # agents, plugins, MCP servers, providers
+├── opencode.json           # agents, plugins, MCP servers
 ├── cli.json                # terminal / TUI preferences
 ├── dcp.jsonc               # Deep Context Preservation config
 ├── AGENTS.md               # behavioral guidelines (loaded as instructions)
@@ -86,13 +86,10 @@ Then export the API keys listed in `.env.example` (or set them as system environ
 - `opencode-wakatime` — WakaTime activity tracking
 - `opencode-handoff` — session handoff
 
-## Providers
-
-`opencode.json` defines 15 provider entries under `providers` (V2 shape) and `provider` (legacy shape). All live API keys are replaced with `{env:VAR}` placeholders. Local endpoints such as `wapq`, `arena`, `glm-proxy`, and `abliteration` point at localhost ports and are environment-specific.
-
 ## Notes
 
 - The repository is public. Never commit real API keys, `.env`, or `service.json`.
+- Provider definitions are intentionally omitted from the public config; OpenCode uses your configured providers.
 - `AGENTS.md` holds the behavioral guidelines: delegation rules, autonomous bug fixing, verification requirements, RPD mode, and opt-in development modes.
 - `tools/quorum_*.ts` and `lib/` support the `clerk` agent. Disable the `quorum_*` tools with `tools` in `opencode.json` if you do not use it.
 
