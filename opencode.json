@@ -10,7 +10,7 @@
     "vibe-tester": {
       "description": "Spec validation simulator. Runs vibe test cases against spec documents to find gaps, conflicts, and ambiguities. All claims must be backed by spec citations.",
       "mode": "subagent",
-      "model": "jarvisai/gpt-6-astra",
+      "model": "opencode/deepseek-v4.1-flash-free",
       "system": "{file:./prompts/vibe-tester.md}",
       "permissions": [
         {
@@ -100,7 +100,7 @@
     "code-reviewer": {
       "description": "Senior code reviewer. Reviews code quality, security, performance, and best practices. All claims must be backed by fresh verification evidence.",
       "mode": "subagent",
-      "model": "jarvisai/gpt-6-astra",
+      "model": "opencode/deepseek-v4.1-flash-free",
       "system": "{file:./prompts/review.md}",
       "permissions": [
         {
@@ -151,22 +151,13 @@
       },
       "figma": {
         "type": "remote",
-        "url": "https://mcp.figma.com/mcp",
-        "disabled": true
+        "url": "https://mcp.figma.com/mcp"
       },
       "monoloth": {
         "type": "local",
         "command": [
           "F:\\Coding Projects\\Monolith\\src-tauri\\target\\debug\\monoloth.exe",
           "mcp"
-        ]
-      },
-      "Roblox_Studio": {
-        "type": "local",
-        "command": [
-          "cmd.exe",
-          "/c",
-          "cd /d %LOCALAPPDATA%\\Roblox && .\\mcp.bat"
         ]
       }
     }

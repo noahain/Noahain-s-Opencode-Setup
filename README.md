@@ -50,12 +50,12 @@ Then export the API keys listed in `.env.example` (or set them as system environ
 
 | Agent | Model | Access | Purpose |
 |---|---|---|---|
-| `vibe-tester` | `jarvisai/gpt-6-astra` | shell | Spec validation & gap analysis |
+| `vibe-tester` | `opencode/deepseek-v4.1-flash-free` | shell | Spec validation & gap analysis |
 | `git-agent` | `opencode/muse-ember-1.1-free` | shell | Git operations |
 | `docs-fetcher` | `opencode/muse-ember-1.1-free` | none | Documentation lookup |
 | `test-engineer` | `opencode/muse-ember-1.1-free` | shell | Build/test/lint |
 | `spec-verifier` | `opencode/deepseek-v4.1-flash-free` | shell | Spec compliance |
-| `code-reviewer` | `jarvisai/gpt-6-astra` | shell | Code quality review |
+| `code-reviewer` | `opencode/deepseek-v4.1-flash-free` | shell | Code quality review |
 
 All subagents deny `edit` on `*`. Context compaction is configured under `agents.compaction` with `opencode/muse-ember-1.1-free`.
 
@@ -77,9 +77,8 @@ All subagents deny `edit` on `*`. Context compaction is configured under `agents
 | Context7 | Library documentation queries | `CONTEXT7_API_KEY` |
 | Chrome DevTools | Browser automation (attaches to your Chrome) | None |
 | cua-driver | Background GUI automation (`cua-driver.exe mcp`) | None |
-| figma | Figma design/code bridge | OAuth via `/mcps` (disabled in config) |
+| figma | Figma design/code bridge | OAuth via `/mcps` |
 | monoloth | Monolith app MCP server | None |
-| Roblox_Studio | Roblox Studio MCP via `%LOCALAPPDATA%\Roblox\mcp.bat` | None |
 
 `cua-driver` and `monoloth` use absolute local paths (`C:\Users\nova1\...\cua-driver.exe` and `F:\Coding Projects\Monolith\src-tauri\target\debug\monoloth.exe`); update them for another machine.
 
@@ -98,7 +97,7 @@ All subagents deny `edit` on `*`. Context compaction is configured under `agents
 ## Notes
 
 - The repository is public. Never commit real API keys, `.env`, or `service.json`.
-- Provider definitions are intentionally omitted from the public config. Agents reference `jarvisai/*` and `opencode/*` models, so configure those providers in your own OpenCode setup.
+- Provider definitions are intentionally omitted from the public config; agents use `opencode/*` models.
 - `AGENTS.md` holds the behavioral guidelines: delegation rules, autonomous bug fixing, verification requirements, and the opt-in mode commands (`/rpd`, `/subagent-driven-development`, `/full-autonomy`).
 
 ## License
