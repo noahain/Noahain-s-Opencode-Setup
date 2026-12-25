@@ -1,32 +1,36 @@
 {
   "$schema": "https://opencode.ai/v2/cli.json",
   "theme": {
-    "name": "material",
+    "name": "gruvbox",
     "mode": "dark"
   },
   "diffs": {
     "wrap": "word",
-    "view": "auto"
+    "view": "auto",
+    "tree": true,
+    "single": false
   },
   "prompt": {
-    "editor": true
+    "editor": true,
+    "paste": "compact"
   },
   "session": {
     "sidebar": "hide",
-    "scrollbar": false,
+    "scrollbar": true,
     "thinking": "hide",
     "markdown": "rendered",
     "grouping": "auto",
     "verbosity": "medium",
     "image_preview": false,
     "new_location": "launch",
-    "permissions": "prompt"
+    "permissions": "prompt",
+    "submit_scroll": "bottom"
   },
   "animations": true,
   "tabs": {
     "scope": "cwd",
     "layout": "vertical",
-    "mode": "auto",
+    "mode": "on",
     "indicators": "status"
   },
   "scroll": {
@@ -43,5 +47,12 @@
   },
   "debug": {
     "devtools": false
+  },
+  "experimental": {
+    "new-designs": true,
+    "client-mcp": false,
+    "session-find": false,
+    "compaction_fold": false,
+    "rich_media": false
   }
 }

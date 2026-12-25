@@ -1,5 +1,4 @@
 ---
-name: skillhelp
 description: Recommend which skills the current task would benefit from, then offer to invoke them
 ---
 

@@ -2,5 +2,8 @@
   "dependencies": {
     "@ai-sdk/anthropic": "^3.0.78",
     "@opencode-ai/plugin": "1.4.9"
+  },
+  "devDependencies": {
+    "@opencode/plugin": "2.6.6"
   }
 }

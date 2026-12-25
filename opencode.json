@@ -1,96 +1,122 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "experimental": {
-    "batch_tool": true
-  },
   "plugins": [
     "superpowers@git+https://github.com/obra/superpowers.git",
     "@tarquinen/opencode-dcp@latest",
     "opencode-wakatime",
     "opencode-handoff"
   ],
-  "compaction": {
-    "model": "opencode/deepseek-v4.1-flash-free"
-  },
-  "agent": {
-    "fast-coder": {
-      "description": "Fast coder for simple, repetitive, and boilerplate coding tasks. Optimized for speed, low token usage, and minimal output.",
-      "mode": "subagent",
-      "model": "opencode/deepseek-v4.1-flash-free",
-      "permission": {
-        "edit": "allow",
-        "bash": "deny"
-      }
-    },
+  "agents": {
     "vibe-tester": {
       "description": "Spec validation simulator. Runs vibe test cases against spec documents to find gaps, conflicts, and ambiguities. All claims must be backed by spec citations.",
       "mode": "subagent",
-      "model": "opencode/deepseek-v4.1-flash-free",
-      "permission": {
-        "edit": "deny",
-        "bash": "allow"
-      },
-      "prompt": "{file:./prompts/vibe-tester.md}"
-    },
-    "explore": {
-      "description": "Fast read-only search agent for locating code, files, and symbols using glob patterns and grep",
-      "mode": "subagent",
-      "model": "opencode/deepseek-v4.1-flash-free",
-      "permission": {
-        "edit": "deny",
-        "bash": "allow"
-      },
-      "prompt": "{file:./prompts/explore.md}"
+      "model": "jarvisai/gpt-6-astra",
+      "system": "{file:./prompts/vibe-tester.md}",
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "effect": "allow"
+        }
+      ]
     },
     "git-agent": {
       "description": "Write-capable git operations agent — stages, commits, branches, and generates PR descriptions. Never touches source code.",
       "mode": "subagent",
-      "model": "opencode/deepseek-v4.1-flash-free",
-      "permission": {
-        "edit": "deny",
-        "bash": "allow"
-      },
-      "prompt": "{file:./prompts/git.md}"
+      "model": "opencode/muse-ember-1.1-free",
+      "system": "{file:./prompts/git.md}",
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "effect": "allow"
+        }
+      ]
     },
     "docs-fetcher": {
       "description": "Read-only documentation fetcher — pulls targeted excerpts from Context7 or WebFetch. Never dumps raw pages.",
       "mode": "subagent",
-      "model": "opencode/deepseek-v4.1-flash-free",
-      "permission": {
-        "edit": "deny",
-        "bash": "deny"
-      },
-      "prompt": "{file:./prompts/docs.md}"
+      "model": "opencode/muse-ember-1.1-free",
+      "system": "{file:./prompts/docs.md}",
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
     },
     "test-engineer": {
       "description": "Bash-only build, compile, lint, and test agent. Runs commands and reports results — never edits code.",
       "mode": "subagent",
-      "model": "opencode/deepseek-v4.1-flash-free",
-      "permission": {
-        "edit": "deny",
-        "bash": "allow"
-      },
-      "prompt": "{file:./prompts/test.md}"
+      "model": "opencode/muse-ember-1.1-free",
+      "system": "{file:./prompts/test.md}",
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "effect": "allow"
+        }
+      ]
     },
     "spec-verifier": {
       "description": "Spec-compliance reviewer. Independently verifies that implementation matches the specification, distrusting any implementer’s claims.",
       "mode": "subagent",
       "model": "opencode/deepseek-v4.1-flash-free",
-      "permission": {
-        "edit": "deny",
-        "bash": "deny"
-      },
-      "prompt": "{file:./prompts/spec.md}"
+      "system": "{file:./prompts/spec.md}",
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "effect": "allow"
+        }
+      ]
     },
     "code-reviewer": {
       "description": "Senior code reviewer. Reviews code quality, security, performance, and best practices. All claims must be backed by fresh verification evidence.",
       "mode": "subagent",
-      "model": "opencode/deepseek-v4.1-flash-free",
-      "permission": {
-        "edit": "deny",
-        "bash": "allow"
-      },
-      "prompt": "{file:./prompts/review.md}"
+      "model": "jarvisai/gpt-6-astra",
+      "system": "{file:./prompts/review.md}",
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "effect": "allow"
+        }
+      ]
+    },
+    "compaction": {
+      "model": "opencode/muse-ember-1.1-free"
     }
   },
   "mcp": {
@@ -114,18 +140,42 @@
           "--autoConnect"
         ]
       },
-      "repowise": {
+      "cua-driver": {
         "type": "local",
         "command": [
-          "repowise",
-          "mcp",
-          "F:\\Coding Projects\\Monolith"
-        ]
+          "C:\\Users\\nova1\\AppData\\Local\\Programs\\Cua\\cua-driver\\bin\\cua-driver.exe",
+          "mcp"
+        ],
+        "codemode": false,
+        "disabled": false
       },
       "figma": {
         "type": "remote",
-        "url": "https://mcp.figma.com/mcp"
+        "url": "https://mcp.figma.com/mcp",
+        "disabled": true
+      },
+      "monoloth": {
+        "type": "local",
+        "command": [
+          "F:\\Coding Projects\\Monolith\\src-tauri\\target\\debug\\monoloth.exe",
+          "mcp"
+        ]
+      },
+      "Roblox_Studio": {
+        "type": "local",
+        "command": [
+          "cmd.exe",
+          "/c",
+          "cd /d %LOCALAPPDATA%\\Roblox && .\\mcp.bat"
+        ]
       }
     }
-  }
+  },
+  "policies": [
+    {
+      "action": "provider.use",
+      "resource": "nvidia",
+      "effect": "deny"
+    }
+  ]
 }

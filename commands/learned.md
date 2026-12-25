@@ -1,5 +1,4 @@
 ---
-name: learned
 description: Summarize session learnings into AGENTS.md blocks
 ---
 
