@@ -161,12 +161,5 @@
         ]
       }
     }
-  },
-  "policies": [
-    {
-      "action": "provider.use",
-      "resource": "nvidia",
-      "effect": "deny"
-    }
-  ]
+  }
 }

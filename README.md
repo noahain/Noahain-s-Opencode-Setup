@@ -7,7 +7,7 @@ AI coding agent configuration for [OpenCode](https://opencode.ai). Includes suba
 A clone contains the setup files at the repository root:
 
 ```
-├── opencode.json           # agents, plugins, MCP servers, policies
+├── opencode.json           # agents, plugins, MCP servers
 ├── cli.json                # terminal / TUI preferences
 ├── dcp.jsonc               # Deep Context Preservation config
 ├── AGENTS.md               # behavioral guidelines (loaded as instructions)
@@ -20,15 +20,6 @@ A clone contains the setup files at the repository root:
 ├── package.json
 └── bun.lock
 ```
-
-On the maintainer's machine the working tree is checked out one level down:
-
-```
-Noahain's Opencode Setup/
-└── setup/                  # the repository working tree
-```
-
-Opening the parent `Noahain's Opencode Setup` folder in OpenCode uses only the global config. Opening `setup/` directly would also load this repo's `opencode.json` as a project config.
 
 ## Installation
 
@@ -89,16 +80,6 @@ All subagents deny `edit` on `*`. Context compaction is configured under `agents
 - `opencode-wakatime` — WakaTime activity tracking
 - `opencode-handoff` — session handoff
 - `plugins/deepseek-files.ts` — uploads attachments through the DeepSeek Files API and rewrites them as file references
-
-## Policies
-
-- `provider.use` for `nvidia` is denied.
-
-## Notes
-
-- The repository is public. Never commit real API keys, `.env`, or `service.json`.
-- Provider definitions are intentionally omitted from the public config; agents use `opencode/*` models.
-- `AGENTS.md` holds the behavioral guidelines: delegation rules, autonomous bug fixing, verification requirements, and the opt-in mode commands (`/rpd`, `/subagent-driven-development`, `/full-autonomy`).
 
 ## License
 
