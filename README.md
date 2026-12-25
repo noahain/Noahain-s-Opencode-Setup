@@ -71,7 +71,7 @@ All subagents deny `edit` on `*`. Context compaction is configured under `agents
 | figma | Figma design/code bridge | OAuth via `/mcps` |
 | monoloth | Monolith app MCP server | None |
 
-`cua-driver` and `monoloth` use absolute local paths (`C:\Users\nova1\...\cua-driver.exe` and `F:\Coding Projects\Monolith\src-tauri\target\debug\monoloth.exe`); update them for another machine.
+`cua-driver` and `monoloth` use placeholder local executable paths in `opencode.json` (`C:\path\to\...`); replace them with the actual paths on your machine.
 
 ## Plugins
 
